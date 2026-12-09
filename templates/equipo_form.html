@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ 'Editar' if equipo else 'Registrar' }} equipo | TechManager{% endblock %}{% block crumb %}{{ 'Editar equipo' if equipo else 'Registrar equipo' }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">INVENTARIO TECNOLÓGICO</div><h1>{{ 'Editar equipo' if equipo else 'Registrar equipo' }}</h1><p>Completa la información general, ubicación y garantía del equipo.</p></div><a class="btn secondary" href="{{ url_for('equipos.listar') }}">← Volver</a></div>
+<form method="post" class="panel form-panel"><h2>Información del equipo</h2><div class="form-grid">
+<label>Código o identificador *<input name="codigo" required value="{{ equipo.codigo if equipo else '' }}" placeholder="Ej. EQ-006"></label>
+<label>Nombre del equipo *<input name="nombre" required value="{{ equipo.nombre if equipo else '' }}" placeholder="Nombre del equipo"></label>
+<label>Tipo de equipo *<select name="tipo" required><option value="">Seleccionar</option>{% for x in ['Computador','Impresora','Servidor','Red','Otro'] %}<option {{ 'selected' if equipo and equipo.tipo == x else '' }}>{{ x }}</option>{% endfor %}</select></label>
+<label>Marca *<input name="marca" required value="{{ equipo.marca if equipo else '' }}"></label>
+<label>Modelo *<input name="modelo" required value="{{ equipo.modelo if equipo else '' }}"></label>
+<label>Ubicación *<select name="ubicacion_id" required>{% for u in ubicaciones %}<option value="{{ u.id }}" {{ 'selected' if equipo and equipo.ubicacion_id == u.id else '' }}>{{ u.nombre }}</option>{% endfor %}</select></label>
+<label>Estado *<select name="estado">{% for x in ['Operativo','En mantenimiento','Fuera de servicio'] %}<option {{ 'selected' if equipo and equipo.estado == x else '' }}>{{ x }}</option>{% endfor %}</select></label>
+<label>Fecha de adquisición<input type="date" name="fecha_adquisicion" value="{{ equipo.fecha_adquisicion.isoformat() if equipo and equipo.fecha_adquisicion else '' }}"></label>
+<label>Garantía hasta<input type="date" name="garantia_hasta" value="{{ equipo.garantia_hasta.isoformat() if equipo and equipo.garantia_hasta else '' }}"></label>
+</div><div class="form-actions"><a class="btn secondary" href="{{ url_for('equipos.listar') }}">Cancelar</a><button class="btn primary">Guardar equipo</button></div></form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Gestión de equipos | TechManager{% endblock %}{% block crumb %}Gestión de equipos{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">INVENTARIO TECNOLÓGICO</div><h1>Gestión de equipos</h1><p>Administra y consulta los activos tecnológicos registrados.</p></div><a class="btn primary" href="{{ url_for('equipos.nuevo') }}">＋ Registrar equipo</a></div>
+<section class="panel"><div class="panel-heading"><div><h2>Equipos registrados</h2><p>{{ equipos|length }} equipos encontrados</p></div><form class="search-form"><input name="q" value="{{ q }}" placeholder="Buscar por código, nombre o marca"><button class="btn secondary">Buscar</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>EQUIPO</th><th>TIPO</th><th>MARCA / MODELO</th><th>UBICACIÓN</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+{% for e in equipos %}<tr><td><a class="equipment-cell" href="{{ url_for('equipos.detalle', equipo_id=e.id) }}"><span class="device-icon">▱</span><span><strong>{{ e.nombre }}</strong><small>{{ e.codigo }}</small></span></a></td><td>{{ e.tipo }}</td><td>{{ e.marca }} / {{ e.modelo }}</td><td>{{ e.ubicacion.nombre }}</td><td><span class="pill {{ 'completed' if e.estado == 'Operativo' else 'progress' if e.estado == 'En mantenimiento' else 'scheduled' }}">{{ e.estado }}</span></td><td class="actions"><a href="{{ url_for('equipos.editar', equipo_id=e.id) }}">Editar</a><a href="{{ url_for('equipos.detalle', equipo_id=e.id) }}">Ver</a><form method="post" action="{{ url_for('equipos.eliminar', equipo_id=e.id) }}" onsubmit="return confirm('¿Eliminar este equipo y su historial?')"><button class="link-danger">Eliminar</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="empty">No se encontraron equipos.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
