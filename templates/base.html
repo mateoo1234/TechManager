@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TechManager{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard.dashboard') }}"><span class="brand-icon">▣</span><span>Tech<span class="brand-blue">Manager</span></span></a>
+  <div class="menu-label">MENÚ PRINCIPAL</div>
+  <nav>
+    <a class="{{ 'active' if request.endpoint == 'dashboard.dashboard' else '' }}" href="{{ url_for('dashboard.dashboard') }}"><span>▦</span>Dashboard</a>
+    <a class="{{ 'active' if request.endpoint in ['equipos.listar','equipos.detalle','equipos.editar'] else '' }}" href="{{ url_for('equipos.listar') }}"><span>▱</span>Gestión de equipos</a>
+    <a class="{{ 'active' if request.endpoint == 'equipos.nuevo' else '' }}" href="{{ url_for('equipos.nuevo') }}"><span>＋</span>Registrar equipo</a>
+    <a class="{{ 'active' if request.endpoint and request.endpoint.startswith('mantenimientos.') else '' }}" href="{{ url_for('mantenimientos.listar') }}"><span>⚒</span>Mantenimientos</a>
+    <a class="{{ 'active' if request.endpoint == 'alertas.listar' else '' }}" href="{{ url_for('alertas.listar') }}"><span>◷</span>Historial y alertas</a>
+  </nav>
+  <div class="sidebar-status"><span class="status-dot">✓</span><div><strong>Sistema operativo</strong><small>Base de datos local</small></div></div>
+  <div class="profile"><span class="avatar">MR</span><div><strong>Mariana Ríos</strong><small>Administradora</small></div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="crumb">TechManager <span>›</span> <strong>{% block crumb %}Dashboard{% endblock %}</strong></div><div class="top-user"><span class="bell">♧</span><span class="avatar">MR</span></div></header>
+  <section class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </section>
+</main>
+</body></html>
