@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Registrar mantenimiento | TechManager{% endblock %}{% block crumb %}Registrar mantenimiento{% endblock %}
+{% block content %}<div class="page-heading"><div><div class="eyebrow">SEGUIMIENTO DE INTERVENCIONES</div><h1>Registrar mantenimiento</h1><p>Asocia una intervención a un equipo y registra sus resultados.</p></div><a class="btn secondary" href="{{ url_for('mantenimientos.listar') }}">← Volver</a></div>
+<form method="post" class="panel form-panel"><h2>Datos de la intervención</h2><div class="form-grid">
+<label>Equipo intervenido *<select name="equipo_id" required><option value="">Seleccionar equipo</option>{% for e in equipos %}<option value="{{ e.id }}">{{ e.codigo }} · {{ e.nombre }}</option>{% endfor %}</select></label>
+<label>Tipo de mantenimiento *<select name="tipo"><option>Preventivo</option><option>Correctivo</option></select></label>
+<label>Fecha *<input type="date" name="fecha" required></label>
+<label>Responsable *<select name="responsable_id" required><option value="">Seleccionar responsable</option>{% for r in responsables %}<option value="{{ r.id }}">{{ r.nombre }}</option>{% endfor %}</select></label>
+<label>Estado de la actividad *<select name="estado"><option>Programado</option><option>En proceso</option><option>Completado</option></select></label>
+<label>Estado resultante del equipo *<select name="estado_resultante"><option>Operativo</option><option>En mantenimiento</option><option>Fuera de servicio</option></select></label>
+<label class="full">Descripción del trabajo realizado *<textarea name="descripcion" rows="3" required></textarea></label>
+<label class="full">Observaciones<textarea name="observaciones" rows="3"></textarea></label>
+</div><div class="form-actions"><a class="btn secondary" href="{{ url_for('mantenimientos.listar') }}">Cancelar</a><button class="btn primary">Guardar mantenimiento</button></div></form>{% endblock %}
